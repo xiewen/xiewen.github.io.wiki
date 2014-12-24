@@ -2,9 +2,9 @@
 MySQl 挂起，不能写入数据，或者整个系统崩溃掉
 
 
-# BUG 1 - MySQL 挂起
+# 1. BUG 1 - MySQL 挂起
 
-## 症状
+## 1.1. 症状
 
     kernel: ------------[ cut here ]------------
     kernel: WARNING: at fs/jbd2/journal.c:507 __jbd2_log_start_commit+0x72/0xf0 [jbd2]()
@@ -31,12 +31,12 @@ MySQl 挂起，不能写入数据，或者整个系统崩溃掉
     /proc/fs/jbd2/dm-1-8/info:5620 transaction, each up to 8192 blocks
 
 
-## BUG 描述
+## 1.2. BUG 描述
 
 ext4/jbd2: don't wait (forever) for stale tid caused by wraparound ([uek3](https://oss.oracle.com/git/?p=linux-uek3-3.8.git;a=commit;h=aab8960fc9c05f82842586235fae4de1082708e1), [kernel.org](https://git.kernel.org/cgit/linux/kernel/git/stable/linux-stable.git/commit/?id=d76a3a77113db020d9bb1e894822869410450bd9)) 
 
 
-## rhel/ol 5 修复版本
+## 1.3. rhel/ol 5 修复版本
 
 2.6.18-371.12.1.el5 或 el/ol 5.11(2.6.18-398.el5) ([1](https://oss.oracle.com/pipermail/el-errata/2014-September/004406.html))
 - [fs] jbd: don't wake kjournald unnecessarily (Denys Vlasenko) [1116027 
@@ -59,7 +59,7 @@ Vlasenko) [1116027 1081785]
 Sandeen) [963557 955807]
 
 
-## rhel/ol 6 修复版本
+## 1.4. rhel/ol 6 修复版本
 
 2.6.32-358.18.1.el6 或 6.5(2.6.32-431.el6) ([ol](https://oss.oracle.com/pipermail/el-errata/2013-August/003644.html))
 - [fs] ext4/jbd2: dont wait (forever) for stale tid caused by wraparound 
@@ -68,12 +68,12 @@ Sandeen) [963557 955807]
 Sandeen) [963557 955807]
 
 
-##  [ol uek](https://oss.oracle.com/git/?p=linux-uek-2.6.39.git;a=summary) 修复版本
+##  1.5. [ol uek](https://oss.oracle.com/git/?p=linux-uek-2.6.39.git;a=summary) 修复版本
 
 无
 
 
-## [ol uek 3](https://oss.oracle.com/git/?p=linux-uek3-3.8.git;a=summary) 修复版本
+## 1.6. [ol uek 3](https://oss.oracle.com/git/?p=linux-uek3-3.8.git;a=summary) 修复版本
 
 3.8.13-16 ([1](https://oss.oracle.com/git/?p=linux-uek3-3.8.git;a=shortlog;h=v3.8.13-16;pg=18))
 
@@ -81,9 +81,9 @@ Sandeen) [963557 955807]
 
 
 
-# BUG 2 - 系统崩溃
+# 2. BUG 2 - 系统崩溃
 
-## 症状
+## 2.1. 症状
 
     # ----------- [cut here ] --------- [please bite here ] ---------
     Kernel BUG at fs/jbd2/commit.c:395
@@ -127,15 +127,15 @@ Sandeen) [963557 955807]
      <0>Kernel panic - not syncing: Fatal exception
 
 
-## BUG 描述
+## 2.2. BUG 描述
 
 Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_commit_transaction ([el](https://bugzilla.redhat.com/show_bug.cgi?id=735768))
 
 
-## rhel/ol 5 修复版本
+## 2.3. rhel/ol 5 修复版本
 
 
-## rhel/ol 6 修复版本
+## 2.4. rhel/ol 6 修复版本
 
 2.6.32-304.el6 或 el/ol 6.4(2.6.32-358.el6) ([ol](https://oss.oracle.com/pipermail/el-errata/2013-February/003297.html), [el](https://rhn.redhat.com/errata/RHSA-2013-0496.html))
 - [fs] jbd2: fix fsync() tid wraparound bug (Dave Wysochanski) [735768]
@@ -143,19 +143,19 @@ Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_c
 - [fs] jbd, jbd2: fixed typos (Dave Wysochanski) [735768]
 
 
-##  [ol uek](https://oss.oracle.com/git/?p=linux-uek-2.6.39.git;a=summary) 修复版本
+##  2.5. [ol uek](https://oss.oracle.com/git/?p=linux-uek-2.6.39.git;a=summary) 修复版本
 
 2.6.39 ([1](https://oss.oracle.com/git/?p=linux-uek-2.6.39.git;a=shortlog;h=v2.6.39-400.21.1;pg=147), [2](https://oss.oracle.com/git/?p=linux-uek-2.6.39.git;a=shortlog;h=v2.6.39-400.21.1;pg=122), 3 没找到)
 
 
-## [ol uek 3](https://oss.oracle.com/git/?p=linux-uek3-3.8.git;a=summary) 修复版本
+## 2.6. [ol uek 3](https://oss.oracle.com/git/?p=linux-uek3-3.8.git;a=summary) 修复版本
 
 3.8.13-16 ([1](https://oss.oracle.com/git/?p=linux-uek3-3.8.git;a=shortlog;h=v3.8.13-16;pg=1027), [2](https://oss.oracle.com/git/?p=linux-uek3-3.8.git;a=shortlog;h=v3.8.13-16;pg=1052), [3](https://oss.oracle.com/git/?p=linux-uek3-3.8.git;a=shortlog;h=v3.8.13-16;pg=1172))
 
 
 
 
-# 解决方案
+# 3. 解决方案
 
 * Oracle Linux 建议系统内核升级到 uek3，即系统升级到 ol 6.5+ (因为 6.5 开始支持 uek3，经测试 6.4 也可以直接安装 uek3 内核，其它 6.x 版本没测试过)
 * RHEL 建议将系统升级到 el/ol 6.5+ 或 5.11+，使用 el 自带的新版本内核
@@ -164,9 +164,9 @@ Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_c
 
 
 
-# 系统升级方法
+# 4. 系统升级方法
 
-## ol 6.x 升级到 6.5
+## 4.1. ol 6.x 升级到 6.5
 
     # 配置 ol 6.5 的 yum repos
     vi /etc/yum.repos.d/.....
@@ -187,7 +187,7 @@ Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_c
     reboot
 
 
-## ol 5.x 升级到 6.5
+## 4.2. ol 5.x 升级到 6.5
 
 * 备份数据
 * 重装系统
