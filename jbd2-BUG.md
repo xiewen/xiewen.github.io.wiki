@@ -160,3 +160,36 @@ Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_c
 * Oracle Linux 建议系统内核升级到 uek3，即系统升级到 ol 6.5+ (因为 6.5 开始支持 uek3，经测试 6.4 也可以直接安装 uek3 内核，其它 6.x 版本没测试过)
 * RHEL 建议将系统升级到 el/ol 6.5+ 或 5.11+，使用 el 自带的新版本内核
 
+
+
+
+
+# 系统升级方法
+
+## ol 6.x 升级到 6.5
+
+    # 配置 ol 6.5 的 yum repos
+    vi /etc/yum.repos.d/.....
+    
+    yum clean all
+    yum update -x "Percona-Server-*"
+    
+    
+    URL=.../uek3/
+    rpm -Uvh $URL/xenstoreprovider-3.0-11.el6.x86_64.rpm
+    rpm -ev kmod-ovmapi-uek
+    rpm -Uvh \
+     $URL/kernel-uek-3.8.13-44.el6uek.x86_64.rpm \
+     $URL/kernel-uek-devel-3.8.13-44.el6uek.x86_64.rpm \
+     $URL/kernel-uek-firmware-3.8.13-44.el6uek.noarch.rpm \
+     $URL/libdtrace-ctf-0.4.1-1.x86_64.rpm
+    
+    reboot
+
+
+## ol 5.x 升级到 6.5
+
+* 备份数据
+* 重装系统
+* 升级 el5 老版本软件
+
