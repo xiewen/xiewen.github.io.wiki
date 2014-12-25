@@ -193,3 +193,21 @@ Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_c
 * 重装系统
 * 升级 el5 老版本软件
 
+
+## 4.3. ol 6.4 升级 uek3 内核
+
+    # 配置 6.5 yum
+    vi /etc/yum.repos.d/.....
+
+    yum update dracut
+    yum install elfutils-libs
+
+    URL=.../uek3
+    rpm -Uvh $URL/xenstoreprovider-3.0-11.el6.x86_64.rpm
+    rpm -Uvh \
+     $URL/kernel-uek-3.8.13-44.el6uek.x86_64.rpm \
+     $URL/kernel-uek-devel-3.8.13-44.el6uek.x86_64.rpm \
+     $URL/kernel-uek-firmware-3.8.13-44.el6uek.noarch.rpm \
+     $URL/libdtrace-ctf-0.4.1-1.x86_64.rpm
+    
+    reboot
