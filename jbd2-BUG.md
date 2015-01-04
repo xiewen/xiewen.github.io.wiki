@@ -157,7 +157,7 @@ Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_c
 
 # 3. 解决方案
 
-* Oracle Linux 建议系统内核升级到 uek3，即系统升级到 ol 6.5+ (因为 6.5 开始支持 uek3，经测试 6.4 也可以直接安装 uek3 内核，其它 6.x 版本没测试过)
+* Oracle Linux 建议系统内核升级到 uek3，即系统升级到 ol 6.4+，安装 uek3 内核 ( 6.5 开始支持 uek3，经测试 6.4 也可以直接安装 uek3 内核，其它 6.x 版本需要首先升级到 6.4+)
 * RHEL 建议将系统升级到 el/ol 6.5+ 或 5.11+，使用 el 自带的新版本内核
 
 
@@ -173,9 +173,10 @@ Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_c
     
     yum clean all
     yum update -x "Percona-Server-*"
+    # 注意升级完后时区变成系统默认的 EST，请手工修改为 CST
     
     
-    URL=.../uek3/
+    URL=ftp://aa.bb.cc.dd/pub/software/unix/Oracle/server-storage/linux/uek3
     rpm -Uvh $URL/xenstoreprovider-3.0-11.el6.x86_64.rpm
     rpm -ev kmod-ovmapi-uek
     rpm -Uvh \
@@ -202,7 +203,7 @@ Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_c
     yum update dracut
     yum install elfutils-libs
 
-    URL=.../uek3
+    URL=ftp://aa.bb.cc.dd/pub/software/unix/Oracle/server-storage/linux/uek3
     rpm -Uvh $URL/xenstoreprovider-3.0-11.el6.x86_64.rpm
     rpm -Uvh \
      $URL/kernel-uek-3.8.13-44.el6uek.x86_64.rpm \
