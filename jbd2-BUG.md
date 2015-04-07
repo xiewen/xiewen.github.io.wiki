@@ -175,14 +175,15 @@ Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_c
     # 注意升级完后时区变成系统默认的 EST，请手工修改为 CST
     
     
-    URL=ftp://aa.bb.cc.dd/pub/software/unix/Oracle/server-storage/linux/uek3
-    rpm -Uvh $URL/xenstoreprovider-3.0-11.el6.x86_64.rpm
+    URL=ftp://aa.bb.cc.dd/.../linux/uek3
+    rpm -q xenstoreprovider && rpm -Uvh "$URL/xenstoreprovider-3.0-11.el6.x86_64.rpm"
     rpm -ev kmod-ovmapi-uek
+    KV=3.8.13-55.1.5.el6uek
     rpm -Uvh \
-     $URL/kernel-uek-3.8.13-44.el6uek.x86_64.rpm \
-     $URL/kernel-uek-devel-3.8.13-44.el6uek.x86_64.rpm \
-     $URL/kernel-uek-firmware-3.8.13-44.el6uek.noarch.rpm \
-     $URL/libdtrace-ctf-0.4.1-1.x86_64.rpm
+     "$URL/kernel-uek-$KV.x86_64.rpm" \
+     "$URL/kernel-uek-devel-$KV.x86_64.rpm" \
+     "$URL/kernel-uek-firmware-$KV.noarch.rpm" \
+     "$URL/libdtrace-ctf-0.4.1-1.x86_64.rpm"
     
     reboot
 
@@ -199,15 +200,16 @@ Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_c
     # 配置 6.5 yum
     vi /etc/yum.repos.d/.....
 
-    yum update dracut
-    yum install elfutils-libs
+    yum -y update dracut
+    yum -y install elfutils-libs
 
-    URL=ftp://aa.bb.cc.dd/pub/software/unix/Oracle/server-storage/linux/uek3
-    rpm -Uvh $URL/xenstoreprovider-3.0-11.el6.x86_64.rpm
+    URL=ftp://aa.bb.cc.dd/.../linux/uek3
+    rpm -q xenstoreprovider && rpm -Uvh "$URL/xenstoreprovider-3.0-11.el6.x86_64.rpm"
+    KV=3.8.13-55.1.5.el6uek
     rpm -Uvh \
-     $URL/kernel-uek-3.8.13-44.el6uek.x86_64.rpm \
-     $URL/kernel-uek-devel-3.8.13-44.el6uek.x86_64.rpm \
-     $URL/kernel-uek-firmware-3.8.13-44.el6uek.noarch.rpm \
-     $URL/libdtrace-ctf-0.4.1-1.x86_64.rpm
+     "$URL/kernel-uek-$KV.x86_64.rpm" \
+     "$URL/kernel-uek-devel-$KV.x86_64.rpm" \
+     "$URL/kernel-uek-firmware-$KV.noarch.rpm" \
+     "$URL/libdtrace-ctf-0.4.1-1.x86_64.rpm"
     
     reboot
