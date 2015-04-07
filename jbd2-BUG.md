@@ -1,5 +1,5 @@
 
-MySQl 挂起，不能写入数据，或者整个系统崩溃掉
+现象：MySQl 挂起，不能写入数据，或者整个系统崩溃掉
 
 
 # 1. BUG 1 - MySQL 挂起
@@ -157,9 +157,8 @@ Bug 735768 hitting J_ASSERT(journal->j_running_transaction != NULL) in journal_c
 
 # 3. 解决方案
 
-* Oracle Linux 建议系统内核升级到 uek3，即系统升级到 ol 6.4+，安装 uek3 内核 ( 6.5 开始支持 uek3，经测试 6.4 也可以直接安装 uek3 内核，其它 6.x 版本需要首先升级到 6.4+)
-* RHEL 建议将系统升级到 el/ol 6.5+ 或 5.11+，使用 el 自带的新版本内核
-
+* Oracle Linux 6.x 系统升级到 6.4+，安装 uek3 内核 。ol 5.x 建议重装为 6.5 操作系统，安装 uek3 内核。
+* RHEL 系统升级到 6.5+ 或 5.11+。
 
 
 
